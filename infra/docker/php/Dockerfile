@@ -1,4 +1,4 @@
-FROM php:8.4-fpm-bullseye AS base
+FROM php:8.4-fpm-bookworm AS base
 
 WORKDIR /workspace
 
@@ -15,6 +15,7 @@ COPY --from=composer:2.10 /usr/bin/composer /usr/bin/composer
 
 # hadolint ignore=DL3008
 RUN <<EOF
+  set -e
   apt-get update
   apt-get -y install --no-install-recommends \
     locales \
@@ -43,14 +44,15 @@ FROM base AS development
 
 COPY ./infra/docker/php/php.development.ini /usr/local/etc/php/php.ini
 
-FROM base AS development-xdebug
-
 RUN <<EOF
+  set -e
   pecl install xdebug
   docker-php-ext-enable xdebug
 EOF
 
 COPY ./infra/docker/php/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
+
+FROM development AS development-xdebug
 
 FROM base AS deploy
 

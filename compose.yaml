@@ -21,6 +21,8 @@ services:
       - DB_PASSWORD=${DB_PASSWORD:-secret}
 
   web:
+    depends_on:
+      - app
     build:
       context: .
       dockerfile: ./infra/docker/nginx/Dockerfile

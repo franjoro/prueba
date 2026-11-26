@@ -2,6 +2,8 @@ services:
   app:
     entrypoint: ["/usr/local/bin/entrypoint.sh"]
     command: ["php-fpm"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
       - UID=${UID}
       - GID=${GID}

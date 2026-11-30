@@ -7,7 +7,7 @@
         <div>
             <p class="eyebrow">INICIO</p>
             <h1>Agenda</h1>
-            <p class="subtitle">Todos tus registros, en un solo lugar.</p>
+            <p class="subtitle">Todooooos tus registros, en un solo lugar.</p>
         </div>
         <a class="button button-primary" href="{{ route('crear') }}"><span aria-hidden="true">+</span> Crear</a>
     </div>
